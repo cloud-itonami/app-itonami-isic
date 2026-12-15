@@ -1,0 +1,111 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-isic
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isicindustrycoordinator.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-isic")
+  (:iri-base "https://itonami.cloud/ns/isic-industry-coordinator#")
+
+  (class :isic-industry-coordinator/IndustryClassificationNode
+    (:extends [:kotoba/Resource])
+    (:implements [:isic-industry-coordinator/DomainGovernedArtifact])
+    (:primary-key :isic-industry-coordinator/entityId)
+    (:required [:isic-industry-coordinator/entityId :isic-industry-coordinator/isicCode :isic-industry-coordinator/hierarchyLevel :isic-industry-coordinator/labelEn :isic-industry-coordinator/labelJa :isic-industry-coordinator/isActive :isic-industry-coordinator/lastUpdated])
+    (:invariant "parentNode != null for all nodes where hierarchyLevel in {division, group, class}")
+    (:meaning "Enforces that every IndustryClassificationNode at hierarchyLevel 'division' or deeper must have exactly one parentNode link to a node at the"))
+
+  (class :isic-industry-coordinator/HermesProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:isic-industry-coordinator/DomainGovernedArtifact])
+    (:primary-key :isic-industry-coordinator/entityId)
+    (:required [:isic-industry-coordinator/entityId :isic-industry-coordinator/profileId :isic-industry-coordinator/soulDirective :isic-industry-coordinator/configPath :isic-industry-coordinator/cronJobsPath :isic-industry-coordinator/isActive :isic-industry-coordinator/lastSyncedAt])
+    (:invariant "owningProfile != null for all EvidenceScript instances")
+    (:meaning "Guarantees that every EvidenceScript is owned by exactly one HermesProfile and cannot be orphaned."))
+
+  (class :isic-industry-coordinator/EvidenceScript
+    (:extends [:kotoba/Resource])
+    (:implements [:isic-industry-coordinator/DomainGovernedArtifact])
+    (:primary-key :isic-industry-coordinator/entityId)
+    (:required [:isic-industry-coordinator/entityId :isic-industry-coordinator/scriptName :isic-industry-coordinator/language :isic-industry-coordinator/scriptPath :isic-industry-coordinator/isExecutable :isic-industry-coordinator/lastModified])
+    (:invariant "activeMode is a single value from the supportedModes set")
+    (:meaning "Ensures the CoordinatorCell has at most one activeMode value at any point in time."))
+
+  (class :isic-industry-coordinator/CoordinatorCell
+    (:extends [:kotoba/Resource])
+    (:implements [:isic-industry-coordinator/DomainGovernedArtifact])
+    (:primary-key :isic-industry-coordinator/entityId)
+    (:required [:isic-industry-coordinator/entityId :isic-industry-coordinator/cellPath :isic-industry-coordinator/activeMode :isic-industry-coordinator/supportedModes :isic-industry-coordinator/isTaxonomyLoaded :isic-industry-coordinator/lastModeTransition])
+    (:invariant "status transitions follow the order: pending -> running -> completed | failed")
+    (:meaning "Prevents a TaxonomyIngestRun from transitioning backwards in status (e.g. completed -> running)."))
+
+  (class :isic-industry-coordinator/TaxonomyIngestRun
+    (:extends [:kotoba/Resource])
+    (:implements [:isic-industry-coordinator/DomainGovernedArtifact])
+    (:primary-key :isic-industry-coordinator/entityId)
+    (:required [:isic-industry-coordinator/entityId :isic-industry-coordinator/runId :isic-industry-coordinator/status :isic-industry-coordinator/nodesIngested :isic-industry-coordinator/coverageRatio :isic-industry-coordinator/startedAt :isic-industry-coordinator/completedAt])
+    (:invariant "no new MutationRecord may be created if the latest MutationRecord for the target node has isReversible == false and status is pending")
+    (:meaning "Blocks recording of a new MutationRecord for a node that already has a pending irreversible mutation."))
+
+  (class :isic-industry-coordinator/MutationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:isic-industry-coordinator/DomainGovernedArtifact])
+    (:primary-key :isic-industry-coordinator/entityId)
+    (:required [:isic-industry-coordinator/entityId :isic-industry-coordinator/mutationType :isic-industry-coordinator/targetCode :isic-industry-coordinator/appliedBy :isic-industry-coordinator/appliedAt :isic-industry-coordinator/isReversible])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A recorded mutation event from tools/mutations.edn used for audit and replay."))
+
+  (relation :isic-industry-coordinator/profileEvidenceScript
+    (:from :isic-industry-coordinator/HermesProfile)
+    (:to :isic-industry-coordinator/EvidenceScript)
+    (:foreign-key :isic-industry-coordinator/entityId))
+
+  (relation :isic-industry-coordinator/coordinatorTaxonomyRun
+    (:from :isic-industry-coordinator/CoordinatorCell)
+    (:to :isic-industry-coordinator/TaxonomyIngestRun)
+    (:foreign-key :isic-industry-coordinator/entityId))
+
+  (relation :isic-industry-coordinator/taxonomyNodeMutation
+    (:from :isic-industry-coordinator/IndustryClassificationNode)
+    (:to :isic-industry-coordinator/MutationRecord)
+    (:foreign-key :isic-industry-coordinator/entityId))
+
+  (relation :isic-industry-coordinator/profileCoordinatorAssignment
+    (:from :isic-industry-coordinator/HermesProfile)
+    (:to :isic-industry-coordinator/CoordinatorCell)
+    (:foreign-key :isic-industry-coordinator/entityId))
+
+  (action :isic-industry-coordinator/ingest-taxonomy-run
+    (:target :isic-industry-coordinator/TaxonomyIngestRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new taxonomy ingest run against the ISIC Rev.4 hierarchy data source."))
+
+  (action :isic-industry-coordinator/activate-hermes-profile
+    (:target :isic-industry-coordinator/HermesProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a Hermes profile as active, enabling its cron jobs and evidence scripts."))
+
+  (action :isic-industry-coordinator/transition-coordinator-mode
+    (:target :isic-industry-coordinator/CoordinatorCell)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Changes the active routing mode of the coordinator cell (e.g. from noop to lookup)."))
+
+  (action :isic-industry-coordinator/register-classification-node
+    (:target :isic-industry-coordinator/IndustryClassificationNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new ISIC classification node to the taxonomy hierarchy."))
+
+  (action :isic-industry-coordinator/record-mutation-event
+    (:target :isic-industry-coordinator/MutationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a mutation against a classification node for audit and replay purposes."))
+
+)
