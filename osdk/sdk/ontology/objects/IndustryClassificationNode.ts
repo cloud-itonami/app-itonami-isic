@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MutationRecord } from './MutationRecord.js';
+import type { EvidenceArtifact } from './EvidenceArtifact.js';
+import type { TaxonomyIngestRun } from './TaxonomyIngestRun.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,25 +20,37 @@ import type {
 
 export namespace IndustryClassificationNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'hierarchyLevel'
+    | 'ingestedAt'
     | 'isActive'
     | 'isicCode'
     | 'labelEn'
     | 'labelJa'
-    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly mutationHistory: MutationRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly coveringEvidence: $SingleLinkAccessor<EvidenceArtifact>;
+    readonly ingestingRuns: $SingleLinkAccessor<TaxonomyIngestRun>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,6 +90,12 @@ export namespace IndustryClassificationNode {
     /**
      *   property status: active
      *
+     *   display name: 'IngestedAt'
+     */
+    readonly ingestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsActive'
      */
     readonly isActive: $PropType['boolean'] | undefined;
@@ -99,9 +120,15 @@ export namespace IndustryClassificationNode {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,18 +180,27 @@ export interface IndustryClassificationNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      mutationHistory: $ObjectMetadata.Link<MutationRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      coveringEvidence: $ObjectMetadata.Link<EvidenceArtifact, false>;
+      ingestingRuns: $ObjectMetadata.Link<TaxonomyIngestRun, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,6 +240,12 @@ export interface IndustryClassificationNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IngestedAt'
+       */
+      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsActive'
        */
       isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
@@ -228,9 +270,15 @@ export interface IndustryClassificationNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

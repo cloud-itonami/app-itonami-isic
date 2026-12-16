@@ -8,19 +8,13 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordMutationEvent {
+export namespace routeCoordinatorMode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    appliedAt: {
-      displayName: 'AppliedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    appliedBy: {
-      displayName: 'AppliedBy';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -53,22 +47,40 @@ export namespace recordMutationEvent {
       nullable: false;
       type: 'string';
     };
-    isReversible: {
-      displayName: 'IsReversible';
+    isRouted: {
+      displayName: 'IsRouted';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    mutationType: {
-      displayName: 'MutationType';
+    lastInvokedAt: {
+      displayName: 'LastInvokedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    modeIndex: {
+      displayName: 'ModeIndex';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    modeName: {
+      displayName: 'ModeName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    targetCode: {
-      displayName: 'TargetCode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +98,10 @@ export namespace recordMutationEvent {
   };
 
   /**
-   * Logs a mutation against a classification node for audit and replay purposes.
+   * Marks a coordinator mode as routed (isRouted=true) so the coordinator cell dispatches to it instead of noop.
    */
   export interface Params {
-    readonly appliedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly appliedBy: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +113,17 @@ export namespace recordMutationEvent {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isReversible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRouted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly mutationType: ActionParam.PrimitiveType<'string'>;
+    readonly lastInvokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly targetCode: ActionParam.PrimitiveType<'string'>;
+    readonly modeIndex: ActionParam.PrimitiveType<'integer'>;
+
+    readonly modeName: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace recordMutationEvent {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs a mutation against a classification node for audit and replay purposes.
+     * Marks a coordinator mode as routed (isRouted=true) so the coordinator cell dispatches to it instead of noop.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordMutationEvent.Params,
+      args: routeCoordinatorMode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordMutationEvent.Params>,
+      args: ReadonlyArray<routeCoordinatorMode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Logs a mutation against a classification node for audit and replay purposes.
+ * Marks a coordinator mode as routed (isRouted=true) so the coordinator cell dispatches to it instead of noop.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [appliedAt]
- * @param {ActionParam.PrimitiveType<"string">} appliedBy
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isReversible]
- * @param {ActionParam.PrimitiveType<"string">} mutationType
- * @param {ActionParam.PrimitiveType<"string">} targetCode
+ * @param {ActionParam.PrimitiveType<"boolean">} isRouted
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastInvokedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} modeIndex
+ * @param {ActionParam.PrimitiveType<"string">} modeName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordMutationEvent extends ActionDefinition<recordMutationEvent.Signatures> {
+export interface routeCoordinatorMode extends ActionDefinition<routeCoordinatorMode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordMutationEvent';
-    description: 'Logs a mutation against a classification node for audit and replay purposes.';
-    displayName: 'Record Mutation Event';
+    apiName: 'routeCoordinatorMode';
+    description: 'Marks a coordinator mode as routed (isRouted=true) so the coordinator cell dispatches to it instead of noop.';
+    displayName: 'Route Coordinator Mode';
     modifiedEntities: {
-      MutationRecord: {
+      CoordinatorMode: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordMutationEvent.ParamsDefinition;
-    rid: 'ri.action.record-mutation-event';
+    parameters: routeCoordinatorMode.ParamsDefinition;
+    rid: 'ri.action.route-coordinator-mode';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-mutation-event';
+    unsanitizedApiName: 'route-coordinator-mode';
 
-    signatures: recordMutationEvent.Signatures;
+    signatures: routeCoordinatorMode.Signatures;
   };
-  apiName: 'recordMutationEvent';
+  apiName: 'routeCoordinatorMode';
   type: 'action';
-  unsanitizedApiName: 'record-mutation-event';
+  unsanitizedApiName: 'route-coordinator-mode';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordMutationEvent: recordMutationEvent = {
-  apiName: 'recordMutationEvent',
+export const routeCoordinatorMode: routeCoordinatorMode = {
+  apiName: 'routeCoordinatorMode',
   type: 'action',
-  unsanitizedApiName: 'record-mutation-event',
+  unsanitizedApiName: 'route-coordinator-mode',
   osdkMetadata: $osdkMetadata,
 };

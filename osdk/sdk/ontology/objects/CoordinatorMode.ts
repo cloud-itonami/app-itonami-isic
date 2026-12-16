@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TaxonomyIngestRun } from './TaxonomyIngestRun.js';
 import type { HermesProfile } from './HermesProfile.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CoordinatorCell {
+export namespace CoordinatorMode {
   export type PropertyKeys =
-    | 'activeMode'
-    | 'cellPath'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTaxonomyLoaded'
-    | 'lastModeTransition'
-    | 'supportedModes'
+    | 'isRouted'
+    | 'lastInvokedAt'
+    | 'modeIndex'
+    | 'modeName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coordinatorCell: $SingleLinkAccessor<HermesProfile>;
-    readonly ingestRuns: TaxonomyIngestRun.ObjectSet;
+    readonly invokedProfiles: HermesProfile.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveMode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CellPath'
-     */
-    readonly cellPath: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +76,39 @@ export namespace CoordinatorCell {
     /**
      *   property status: active
      *
-     *   display name: 'IsTaxonomyLoaded'
+     *   display name: 'IsRouted'
      */
-    readonly isTaxonomyLoaded: $PropType['boolean'] | undefined;
+    readonly isRouted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModeTransition'
+     *   display name: 'LastInvokedAt'
      */
-    readonly lastModeTransition: $PropType['timestamp'] | undefined;
+    readonly lastInvokedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupportedModes'
+     *   display name: 'ModeIndex'
      */
-    readonly supportedModes: $PropType['string'] | undefined;
+    readonly modeIndex: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ModeName'
+     */
+    readonly modeName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace CoordinatorCell {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CoordinatorCell, CoordinatorCell.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<CoordinatorMode, CoordinatorMode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoordinatorCell.Props = keyof CoordinatorCell.Props,
-  > = $Osdk.Instance<CoordinatorCell, OPTIONS, K>;
+    K extends keyof CoordinatorMode.Props = keyof CoordinatorMode.Props,
+  > = $Osdk.Instance<CoordinatorMode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CoordinatorCell.Props = keyof CoordinatorCell.Props,
+    K extends keyof CoordinatorMode.Props = keyof CoordinatorMode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CoordinatorCell extends $ObjectTypeDefinition {
+export interface CoordinatorMode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CoordinatorCell';
+  apiName: 'CoordinatorMode';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CoordinatorCell.ObjectSet;
-    props: CoordinatorCell.Props;
-    linksType: CoordinatorCell.Links;
-    strictProps: CoordinatorCell.StrictProps;
+    objectSet: CoordinatorMode.ObjectSet;
+    props: CoordinatorMode.Props;
+    linksType: CoordinatorMode.Links;
+    strictProps: CoordinatorMode.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'CoordinatorCell';
-    description: 'The central ISIC coordinator cell that routes incoming requests to appropriate modes (lookup, summarize, coverage, etc.).';
-    displayName: 'Coordinator Cell';
+    apiName: 'CoordinatorMode';
+    description: 'A routing mode of the ISIC coordinator cell (lookup, summarize, coverage, parent, children, materialize, ratio, noop).';
+    displayName: 'Coordinator Mode';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +160,13 @@ export interface CoordinatorCell extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coordinatorCell: $ObjectMetadata.Link<HermesProfile, false>;
-      ingestRuns: $ObjectMetadata.Link<TaxonomyIngestRun, true>;
+      invokedProfiles: $ObjectMetadata.Link<HermesProfile, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,15 +175,9 @@ export interface CoordinatorCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveMode'
+       *   display name: 'CanonicalTargetId'
        */
-      activeMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CellPath'
-       */
-      cellPath: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +211,39 @@ export interface CoordinatorCell extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTaxonomyLoaded'
+       *   display name: 'IsRouted'
        */
-      isTaxonomyLoaded: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRouted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModeTransition'
+       *   display name: 'LastInvokedAt'
        */
-      lastModeTransition: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastInvokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupportedModes'
+       *   display name: 'ModeIndex'
        */
-      supportedModes: $PropertyDef<'string', 'nullable', 'single'>;
+      modeIndex: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ModeName'
+       */
+      modeName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,7 +257,7 @@ export interface CoordinatorCell extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.CoordinatorCell';
+    rid: 'ri.CoordinatorMode';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -242,13 +265,13 @@ export interface CoordinatorCell extends $ObjectTypeDefinition {
   };
 }
 
-export const CoordinatorCell = {
+export const CoordinatorMode = {
   type: 'object',
-  apiName: 'CoordinatorCell',
+  apiName: 'CoordinatorMode',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CoordinatorCell',
+    rid: 'ri.CoordinatorMode',
   },
-} satisfies CoordinatorCell & { internalDoNotUseMetadata: { rid: string } } as CoordinatorCell;
+} satisfies CoordinatorMode & { internalDoNotUseMetadata: { rid: string } } as CoordinatorMode;

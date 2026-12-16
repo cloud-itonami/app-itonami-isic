@@ -8,13 +8,13 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace activateHermesProfile {
+export namespace validateEvidenceArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    configPath: {
-      displayName: 'ConfigPath';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,12 +22,6 @@ export namespace activateHermesProfile {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    cronJobsPath: {
-      displayName: 'CronJobsPath';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,26 +47,44 @@ export namespace activateHermesProfile {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    lastSyncedAt: {
-      displayName: 'LastSyncedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    profileId: {
-      displayName: 'ProfileId';
+    isicCodeTarget: {
+      displayName: 'IsicCodeTarget';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    soulDirective: {
-      displayName: 'SoulDirective';
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    producedAt: {
+      displayName: 'ProducedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scriptLanguage: {
+      displayName: 'ScriptLanguage';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    scriptPath: {
+      displayName: 'ScriptPath';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,14 +104,12 @@ export namespace activateHermesProfile {
   };
 
   /**
-   * Marks a Hermes profile as active, enabling its cron jobs and evidence scripts.
+   * Runs the validation digest check on an evidence artifact and sets isVerified accordingly.
    */
   export interface Params {
-    readonly configPath: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly cronJobsPath?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +119,19 @@ export namespace activateHermesProfile {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isicCodeTarget: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly profileId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly soulDirective: ActionParam.PrimitiveType<'string'>;
+    readonly producedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scriptLanguage: ActionParam.PrimitiveType<'string'>;
+
+    readonly scriptPath: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace activateHermesProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a Hermes profile as active, enabling its cron jobs and evidence scripts.
+     * Runs the validation digest check on an evidence artifact and sets isVerified accordingly.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: activateHermesProfile.Params,
+      args: validateEvidenceArtifact.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<activateHermesProfile.Params>,
+      args: ReadonlyArray<validateEvidenceArtifact.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Marks a Hermes profile as active, enabling its cron jobs and evidence scripts.
+ * Runs the validation digest check on an evidence artifact and sets isVerified accordingly.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} configPath
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [cronJobsPath]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
- * @param {ActionParam.PrimitiveType<"string">} profileId
- * @param {ActionParam.PrimitiveType<"string">} soulDirective
+ * @param {ActionParam.PrimitiveType<"string">} isicCodeTarget
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [producedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} scriptLanguage
+ * @param {ActionParam.PrimitiveType<"string">} scriptPath
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface activateHermesProfile extends ActionDefinition<activateHermesProfile.Signatures> {
+export interface validateEvidenceArtifact extends ActionDefinition<validateEvidenceArtifact.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'activateHermesProfile';
-    description: 'Marks a Hermes profile as active, enabling its cron jobs and evidence scripts.';
-    displayName: 'Activate Hermes Profile';
+    apiName: 'validateEvidenceArtifact';
+    description: 'Runs the validation digest check on an evidence artifact and sets isVerified accordingly.';
+    displayName: 'Validate Evidence Artifact';
     modifiedEntities: {
-      HermesProfile: {
+      EvidenceArtifact: {
         created: true;
         modified: false;
       };
     };
-    parameters: activateHermesProfile.ParamsDefinition;
-    rid: 'ri.action.activate-hermes-profile';
+    parameters: validateEvidenceArtifact.ParamsDefinition;
+    rid: 'ri.action.validate-evidence-artifact';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'activate-hermes-profile';
+    unsanitizedApiName: 'validate-evidence-artifact';
 
-    signatures: activateHermesProfile.Signatures;
+    signatures: validateEvidenceArtifact.Signatures;
   };
-  apiName: 'activateHermesProfile';
+  apiName: 'validateEvidenceArtifact';
   type: 'action';
-  unsanitizedApiName: 'activate-hermes-profile';
+  unsanitizedApiName: 'validate-evidence-artifact';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const activateHermesProfile: activateHermesProfile = {
-  apiName: 'activateHermesProfile',
+export const validateEvidenceArtifact: validateEvidenceArtifact = {
+  apiName: 'validateEvidenceArtifact',
   type: 'action',
-  unsanitizedApiName: 'activate-hermes-profile',
+  unsanitizedApiName: 'validate-evidence-artifact',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,9 +1,9 @@
 export {
-  activateHermesProfile,
-  ingestTaxonomyRun,
-  recordMutationEvent,
-  registerClassificationNode,
-  transitionCoordinatorMode,
+  completeTaxonomyIngestRun,
+  enableHermesProfile,
+  ingestIsicNode,
+  routeCoordinatorMode,
+  validateEvidenceArtifact,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -11,11 +11,12 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CoordinatorCell,
-  EvidenceScript,
+  CoordinatorMode,
+  EvidenceArtifact,
+  RepositoryAnchor,
   HermesProfile,
   IndustryClassificationNode,
-  MutationRecord,
+  SekaiShushuDomain,
   TaxonomyIngestRun,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
