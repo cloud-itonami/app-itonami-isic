@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CoordinatorCell } from './CoordinatorCell.js';
+import type { IndustryClassificationNode } from './IndustryClassificationNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +17,33 @@ import type {
 
 export namespace TaxonomyIngestRun {
   export type PropertyKeys =
-    | 'completedAt'
-    | 'coverageRatio'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isComplete'
     | 'nodesIngested'
-    | 'runId'
-    | 'startedAt'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'runCompletedAt'
+    | 'runStartedAt'
+    | 'sentinelCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coordinatingCell: $SingleLinkAccessor<CoordinatorCell>;
+    readonly ingestedNodes: IndustryClassificationNode.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoverageRatio'
-     */
-    readonly coverageRatio: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +77,45 @@ export namespace TaxonomyIngestRun {
     /**
      *   property status: active
      *
+     *   display name: 'IsComplete'
+     */
+    readonly isComplete: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NodesIngested'
      */
     readonly nodesIngested: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RunCompletedAt'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly runCompletedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RunStartedAt'
+     */
+    readonly runStartedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SentinelCount'
+     */
+    readonly sentinelCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface TaxonomyIngestRun extends $ObjectTypeDefinition {
     strictProps: TaxonomyIngestRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TaxonomyIngestRun';
-    description: 'A single execution of the ISIC taxonomy ingest pipeline, tracking status and coverage.';
+    description: 'A single execution of the ISIC taxonomy ingest pipeline, tracking coverage and sentinel resolution.';
     displayName: 'Taxonomy Ingest Run';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface TaxonomyIngestRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coordinatingCell: $ObjectMetadata.Link<CoordinatorCell, false>;
+      ingestedNodes: $ObjectMetadata.Link<IndustryClassificationNode, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +182,9 @@ export interface TaxonomyIngestRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoverageRatio'
-       */
-      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +218,45 @@ export interface TaxonomyIngestRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsComplete'
+       */
+      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NodesIngested'
        */
       nodesIngested: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'OntologyVerificationState'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RunCompletedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      runCompletedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RunStartedAt'
+       */
+      runStartedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SentinelCount'
+       */
+      sentinelCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

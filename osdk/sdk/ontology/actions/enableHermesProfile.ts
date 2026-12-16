@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerClassificationNode {
+export namespace enableHermesProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    configPath: {
+      displayName: 'ConfigPath';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    cronJobsPath: {
+      displayName: 'CronJobsPath';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,41 +59,41 @@ export namespace registerClassificationNode {
       nullable: false;
       type: 'string';
     };
-    hierarchyLevel: {
-      displayName: 'HierarchyLevel';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isActive: {
-      displayName: 'IsActive';
+    isEnabled: {
+      displayName: 'IsEnabled';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    isicCode: {
-      displayName: 'IsicCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    labelEn: {
-      displayName: 'LabelEn';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    labelJa: {
-      displayName: 'LabelJa';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    lastRunAt: {
+      displayName: 'LastRunAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    profileId: {
+      displayName: 'ProfileId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    soulDirective: {
+      displayName: 'SoulDirective';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +110,16 @@ export namespace registerClassificationNode {
   };
 
   /**
-   * Adds a new ISIC classification node to the taxonomy hierarchy.
+   * Sets a Hermes profile to enabled state, activating its cron schedule.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly configPath: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly cronJobsPath?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +129,17 @@ export namespace registerClassificationNode {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hierarchyLevel: ActionParam.PrimitiveType<'string'>;
+    readonly isEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastRunAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly isicCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly labelEn: ActionParam.PrimitiveType<'string'>;
+    readonly profileId: ActionParam.PrimitiveType<'string'>;
 
-    readonly labelJa?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly soulDirective: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +149,72 @@ export namespace registerClassificationNode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Adds a new ISIC classification node to the taxonomy hierarchy.
+     * Sets a Hermes profile to enabled state, activating its cron schedule.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerClassificationNode.Params,
+      args: enableHermesProfile.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerClassificationNode.Params>,
+      args: ReadonlyArray<enableHermesProfile.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Adds a new ISIC classification node to the taxonomy hierarchy.
+ * Sets a Hermes profile to enabled state, activating its cron schedule.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} configPath
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [cronJobsPath]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} hierarchyLevel
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} isicCode
- * @param {ActionParam.PrimitiveType<"string">} labelEn
- * @param {ActionParam.PrimitiveType<"string">} [labelJa]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEnabled]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRunAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} profileId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} soulDirective
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerClassificationNode extends ActionDefinition<registerClassificationNode.Signatures> {
+export interface enableHermesProfile extends ActionDefinition<enableHermesProfile.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerClassificationNode';
-    description: 'Adds a new ISIC classification node to the taxonomy hierarchy.';
-    displayName: 'Register Classification Node';
+    apiName: 'enableHermesProfile';
+    description: 'Sets a Hermes profile to enabled state, activating its cron schedule.';
+    displayName: 'Enable Hermes Profile';
     modifiedEntities: {
-      IndustryClassificationNode: {
+      HermesProfile: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerClassificationNode.ParamsDefinition;
-    rid: 'ri.action.register-classification-node';
+    parameters: enableHermesProfile.ParamsDefinition;
+    rid: 'ri.action.enable-hermes-profile';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-classification-node';
+    unsanitizedApiName: 'enable-hermes-profile';
 
-    signatures: registerClassificationNode.Signatures;
+    signatures: enableHermesProfile.Signatures;
   };
-  apiName: 'registerClassificationNode';
+  apiName: 'enableHermesProfile';
   type: 'action';
-  unsanitizedApiName: 'register-classification-node';
+  unsanitizedApiName: 'enable-hermes-profile';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerClassificationNode: registerClassificationNode = {
-  apiName: 'registerClassificationNode',
+export const enableHermesProfile: enableHermesProfile = {
+  apiName: 'enableHermesProfile',
   type: 'action',
-  unsanitizedApiName: 'register-classification-node',
+  unsanitizedApiName: 'enable-hermes-profile',
   osdkMetadata: $osdkMetadata,
 };

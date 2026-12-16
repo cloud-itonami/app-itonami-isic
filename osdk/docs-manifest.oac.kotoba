@@ -1,0 +1,162 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-isic
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isicindustrycoordinator.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-isic")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 25)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1215)
+    (:md/sha256 "6c766320b8cbbb81b792252bf774f9f3fb561e0a1ab6c00834e76d87b65fac36"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 3269)
+    (:md/sha256 "b91ac9cbd4802a344cbab8e66b59fe12369430870971997d803c862d2fef74f3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 7166)
+    (:md/sha256 "5ceba43ea61972807c722612702d64228ec2138bc153255348fae8b93e4cd250"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 2838)
+    (:md/sha256 "f27dc90d87957eddefb763a9b2e5e98634811fd2d859f4a9214a5c3b443a473a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "hermes/profiles/itonami-isic-a/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2959)
+    (:md/sha256 "2b5e5bb68571b1ebaec9eed41d1594e3be3dcf9da39cf7b5a22fc83fd819402d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "hermes/profiles/itonami-isic-b/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2933)
+    (:md/sha256 "94e42959c3f0ecad6226fb41f6da6b0123b37ad53d029c67655133316cc999a8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "hermes/profiles/itonami-isic-c/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2920)
+    (:md/sha256 "3bb903c7e75426f3c266388e87c57050f8b6e28cb5e04e44f666eea3f8c51fb0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "hermes/profiles/itonami-isic-d/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2980)
+    (:md/sha256 "7cf11501a581c618873dcdf91a9321ca6de75ba1014d0bb60cd46170c6e8561a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "hermes/profiles/itonami-isic-e/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2950)
+    (:md/sha256 "dcb6affd979d448165d143bf570071d26c76c31fe20a84f899cf0886afb35aa7"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "hermes/profiles/itonami-isic-f/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2917)
+    (:md/sha256 "2dcd75755de053546766a1061e3e80d41d206a162f115a8e3297bda95ae19eb5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "hermes/profiles/itonami-isic-g/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2945)
+    (:md/sha256 "e06888b773d51b2c837339510241a443c31eff6233cc516f4a7b2b7a4d9a7286"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "hermes/profiles/itonami-isic-h/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2935)
+    (:md/sha256 "55f2415c1e3d8714025b598d297669943e78cde38822f4a30211ab4cd6b253d4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "hermes/profiles/itonami-isic-i/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2952)
+    (:md/sha256 "ab4608be434f5e49b93b13e145195a6ed5c08270967f7fd13e4ce2aa2e77b948"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "hermes/profiles/itonami-isic-j/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2951)
+    (:md/sha256 "cb893d131962ce61dffdc9af790f50bc5b4352af9e34dfade7547b5c0ace42a4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "hermes/profiles/itonami-isic-k/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2939)
+    (:md/sha256 "c43ed4da9fe432a35e40050e8532457b6a118ab0fde55f1e697374960b9d4c4e"))
+
+  (instance :gov/DocumentationArtifact :md/doc-16
+    (:md/path "hermes/profiles/itonami-isic-l/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2914)
+    (:md/sha256 "faf3b2286ab6318f31e87785715e36dfb240853594721378b495f1abdd081301"))
+
+  (instance :gov/DocumentationArtifact :md/doc-17
+    (:md/path "hermes/profiles/itonami-isic-m/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2991)
+    (:md/sha256 "2823f3d597b39cbbab9dbb4bb192f4a6284abb6e77d6586877ea109d901dfa54"))
+
+  (instance :gov/DocumentationArtifact :md/doc-18
+    (:md/path "hermes/profiles/itonami-isic-n/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2945)
+    (:md/sha256 "95531b7a442a669c3abf2573a30d4b79f7d03d1f2b3738f03ddb749e3f634cfb"))
+
+  (instance :gov/DocumentationArtifact :md/doc-19
+    (:md/path "hermes/profiles/itonami-isic-o/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2958)
+    (:md/sha256 "303fd45d1bc2a49796f0e5f8d9a5908d87aba1bb46422866b75ac296d8036d04"))
+
+  (instance :gov/DocumentationArtifact :md/doc-20
+    (:md/path "hermes/profiles/itonami-isic-p/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2910)
+    (:md/sha256 "cf890e8c1b8e21321d5373395297f50a84515bb334c9af17097e8471ba848ca2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-21
+    (:md/path "hermes/profiles/itonami-isic-q/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2949)
+    (:md/sha256 "bb6cda91ab31840182ed3085a87c196595bd0ca72c70069fcca40e99c2cccc90"))
+
+  (instance :gov/DocumentationArtifact :md/doc-22
+    (:md/path "hermes/profiles/itonami-isic-r/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2961)
+    (:md/sha256 "fa8eedfde0447a66e9dab9f7c1c57f3dbe029682a5923481b11614178b17202b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-23
+    (:md/path "hermes/profiles/itonami-isic-s/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2941)
+    (:md/sha256 "0e41860b184153cae1e1f1ed406390afefcbfb5b3ff2d5debbd1315356d62486"))
+
+  (instance :gov/DocumentationArtifact :md/doc-24
+    (:md/path "hermes/profiles/itonami-isic-t/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2938)
+    (:md/sha256 "ccbf41692a562778bdad37f1d6f971881016a3529920a31d30f2e65f4214e15b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-25
+    (:md/path "hermes/profiles/itonami-isic-u/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2974)
+    (:md/sha256 "b7a8c0a22840702fad0826e41efb1a18f4bc65124a35d0f6608ead703d545624"))
+
+)

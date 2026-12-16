@@ -8,19 +8,13 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace transitionCoordinatorMode {
+export namespace ingestIsicNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activeMode: {
-      displayName: 'ActiveMode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    cellPath: {
-      displayName: 'CellPath';
-      multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,22 +47,52 @@ export namespace transitionCoordinatorMode {
       nullable: false;
       type: 'string';
     };
-    isTaxonomyLoaded: {
-      displayName: 'IsTaxonomyLoaded';
+    hierarchyLevel: {
+      displayName: 'HierarchyLevel';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'string';
     };
-    lastModeTransition: {
-      displayName: 'LastModeTransition';
+    ingestedAt: {
+      displayName: 'IngestedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    supportedModes: {
-      displayName: 'SupportedModes';
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    isicCode: {
+      displayName: 'IsicCode';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    labelEn: {
+      displayName: 'LabelEn';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    labelJa: {
+      displayName: 'LabelJa';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +110,10 @@ export namespace transitionCoordinatorMode {
   };
 
   /**
-   * Changes the active routing mode of the coordinator cell (e.g. from noop to lookup).
+   * Creates or updates a classification node in the ISIC Rev.4 hierarchy from an upstream taxonomy source.
    */
   export interface Params {
-    readonly activeMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly cellPath: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +125,21 @@ export namespace transitionCoordinatorMode {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isTaxonomyLoaded?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyLevel: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastModeTransition?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly supportedModes: ActionParam.PrimitiveType<'string'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly isicCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly labelEn: ActionParam.PrimitiveType<'string'>;
+
+    readonly labelJa?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +149,72 @@ export namespace transitionCoordinatorMode {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Changes the active routing mode of the coordinator cell (e.g. from noop to lookup).
+     * Creates or updates a classification node in the ISIC Rev.4 hierarchy from an upstream taxonomy source.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: transitionCoordinatorMode.Params,
+      args: ingestIsicNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<transitionCoordinatorMode.Params>,
+      args: ReadonlyArray<ingestIsicNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Changes the active routing mode of the coordinator cell (e.g. from noop to lookup).
+ * Creates or updates a classification node in the ISIC Rev.4 hierarchy from an upstream taxonomy source.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} activeMode
- * @param {ActionParam.PrimitiveType<"string">} cellPath
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isTaxonomyLoaded]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModeTransition]
- * @param {ActionParam.PrimitiveType<"string">} supportedModes
+ * @param {ActionParam.PrimitiveType<"string">} hierarchyLevel
+ * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} isicCode
+ * @param {ActionParam.PrimitiveType<"string">} labelEn
+ * @param {ActionParam.PrimitiveType<"string">} [labelJa]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface transitionCoordinatorMode extends ActionDefinition<transitionCoordinatorMode.Signatures> {
+export interface ingestIsicNode extends ActionDefinition<ingestIsicNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'transitionCoordinatorMode';
-    description: 'Changes the active routing mode of the coordinator cell (e.g. from noop to lookup).';
-    displayName: 'Transition Coordinator Mode';
+    apiName: 'ingestIsicNode';
+    description: 'Creates or updates a classification node in the ISIC Rev.4 hierarchy from an upstream taxonomy source.';
+    displayName: 'Ingest ISIC Node';
     modifiedEntities: {
-      CoordinatorCell: {
+      IndustryClassificationNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: transitionCoordinatorMode.ParamsDefinition;
-    rid: 'ri.action.transition-coordinator-mode';
+    parameters: ingestIsicNode.ParamsDefinition;
+    rid: 'ri.action.ingest-isic-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'transition-coordinator-mode';
+    unsanitizedApiName: 'ingest-isic-node';
 
-    signatures: transitionCoordinatorMode.Signatures;
+    signatures: ingestIsicNode.Signatures;
   };
-  apiName: 'transitionCoordinatorMode';
+  apiName: 'ingestIsicNode';
   type: 'action';
-  unsanitizedApiName: 'transition-coordinator-mode';
+  unsanitizedApiName: 'ingest-isic-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const transitionCoordinatorMode: transitionCoordinatorMode = {
-  apiName: 'transitionCoordinatorMode',
+export const ingestIsicNode: ingestIsicNode = {
+  apiName: 'ingestIsicNode',
   type: 'action',
-  unsanitizedApiName: 'transition-coordinator-mode',
+  unsanitizedApiName: 'ingest-isic-node',
   osdkMetadata: $osdkMetadata,
 };

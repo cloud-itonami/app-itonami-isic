@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-isic under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -94,12 +138,15 @@ export const objIndustryClassificationNode = defineObject({
     hierarchyLevel: str(),
     labelEn: str(),
     labelJa: str(),
+    ingestedAt: ts(),
     isActive: bool(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,7 +156,7 @@ export const objHermesProfile = defineObject({
   apiName: "HermesProfile",
   displayName: "Hermes Profile",
   pluralDisplayName: "Hermes Profiles",
-  description: "A Hermes actor profile (isic-A through isic-R) responsible for evidence collection and scheduled jobs.",
+  description: "A Hermes actor profile (A through R) that runs scheduled evidence-collection jobs for ISIC taxonomy coverage.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -119,60 +166,68 @@ export const objHermesProfile = defineObject({
     soulDirective: str(),
     configPath: str(),
     cronJobsPath: str(),
-    isActive: bool(),
-    lastSyncedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastRunAt: ts(),
+    isEnabled: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objEvidenceScript = defineObject({
-  apiName: "EvidenceScript",
-  displayName: "Evidence Script",
-  pluralDisplayName: "Evidence Scripts",
-  description: "A Hy or ClojureScript script within a Hermes profile that produces evidence artifacts for ISIC coverage.",
+export const objEvidenceArtifact = defineObject({
+  apiName: "EvidenceArtifact",
+  displayName: "Evidence Artifact",
+  pluralDisplayName: "Evidence Artifacts",
+  description: "An evidence artifact produced by a Hermes profile's evidence script (isicX_evidence.cljk / .hy) for a given ISIC code.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    scriptName: str(),
-    language: str(),
+    isicCodeTarget: str(),
+    scriptLanguage: str(),
     scriptPath: str(),
-    isExecutable: bool(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    producedAt: ts(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objCoordinatorCell = defineObject({
-  apiName: "CoordinatorCell",
-  displayName: "Coordinator Cell",
-  pluralDisplayName: "Coordinator Cells",
-  description: "The central ISIC coordinator cell that routes incoming requests to appropriate modes (lookup, summarize, coverage, etc.).",
+export const objCoordinatorMode = defineObject({
+  apiName: "CoordinatorMode",
+  displayName: "Coordinator Mode",
+  pluralDisplayName: "Coordinator Modes",
+  description: "A routing mode of the ISIC coordinator cell (lookup, summarize, coverage, parent, children, materialize, ratio, noop).",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    cellPath: str(),
-    activeMode: str(),
-    supportedModes: str(),
-    isTaxonomyLoaded: bool(),
-    lastModeTransition: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    modeName: str(),
+    modeIndex: int(),
+    isRouted: bool(),
+    lastInvokedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,205 +237,172 @@ export const objTaxonomyIngestRun = defineObject({
   apiName: "TaxonomyIngestRun",
   displayName: "Taxonomy Ingest Run",
   pluralDisplayName: "Taxonomy Ingest Runs",
-  description: "A single execution of the ISIC taxonomy ingest pipeline, tracking status and coverage.",
+  description: "A single execution of the ISIC taxonomy ingest pipeline, tracking coverage and sentinel resolution.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    runId: str(),
-    status: str(),
+    runStartedAt: ts(),
+    runCompletedAt: ts(),
     nodesIngested: int(),
-    coverageRatio: dbl(),
-    startedAt: ts(),
-    completedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sentinelCount: int(),
+    isComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMutationRecord = defineObject({
-  apiName: "MutationRecord",
-  displayName: "Mutation Record",
-  pluralDisplayName: "Mutation Records",
-  description: "A recorded mutation event from tools/mutations.edn used for audit and replay.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    mutationType: str(),
-    targetCode: str(),
-    appliedBy: str(),
-    appliedAt: ts(),
-    isReversible: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkProfileEvidenceScript = defineLink({
-  apiName: "profileEvidenceScript",
+export const linkProfileProducesEvidence = defineLink({
+  apiName: "profileProducesEvidence",
   one: {
     object: objHermesProfile,
     metadata: {
-      apiName: "ownedScripts",
-      displayName: "ownedScripts",
-      pluralDisplayName: "ownedScripts",
+      apiName: "producedArtifacts",
+      displayName: "producedArtifacts",
+      pluralDisplayName: "producedArtifacts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEvidenceScript,
+    object: objEvidenceArtifact,
     metadata: {
-      apiName: "owningProfile",
-      displayName: "owningProfile",
-      pluralDisplayName: "owningProfile",
+      apiName: "producingProfile",
+      displayName: "producingProfile",
+      pluralDisplayName: "producingProfile",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCoordinatorTaxonomyRun = defineLink({
-  apiName: "coordinatorTaxonomyRun",
+export const linkEvidenceCoversNode = defineLink({
+  apiName: "evidenceCoversNode",
   one: {
-    object: objCoordinatorCell,
+    object: objEvidenceArtifact,
     metadata: {
-      apiName: "ingestRuns",
-      displayName: "ingestRuns",
-      pluralDisplayName: "ingestRuns",
+      apiName: "coveredNodes",
+      displayName: "coveredNodes",
+      pluralDisplayName: "coveredNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objTaxonomyIngestRun,
-    metadata: {
-      apiName: "coordinatingCell",
-      displayName: "coordinatingCell",
-      pluralDisplayName: "coordinatingCell",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkTaxonomyNodeMutation = defineLink({
-  apiName: "taxonomyNodeMutation",
-  one: {
     object: objIndustryClassificationNode,
     metadata: {
-      apiName: "mutationHistory",
-      displayName: "mutationHistory",
-      pluralDisplayName: "mutationHistory",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objMutationRecord,
-    metadata: {
-      apiName: "mutatedNode",
-      displayName: "mutatedNode",
-      pluralDisplayName: "mutatedNode",
+      apiName: "coveringEvidence",
+      displayName: "coveringEvidence",
+      pluralDisplayName: "coveringEvidence",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProfileCoordinatorAssignment = defineLink({
-  apiName: "profileCoordinatorAssignment",
+export const linkIngestRunIngestedNodes = defineLink({
+  apiName: "ingestRunIngestedNodes",
   one: {
+    object: objTaxonomyIngestRun,
+    metadata: {
+      apiName: "ingestedNodes",
+      displayName: "ingestedNodes",
+      pluralDisplayName: "ingestedNodes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objIndustryClassificationNode,
+    metadata: {
+      apiName: "ingestingRuns",
+      displayName: "ingestingRuns",
+      pluralDisplayName: "ingestingRuns",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkCoordinatorModeInvokesProfile = defineLink({
+  apiName: "coordinatorModeInvokesProfile",
+  one: {
+    object: objCoordinatorMode,
+    metadata: {
+      apiName: "invokedProfiles",
+      displayName: "invokedProfiles",
+      pluralDisplayName: "invokedProfiles",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objHermesProfile,
     metadata: {
-      apiName: "assignedProfiles",
-      displayName: "assignedProfiles",
-      pluralDisplayName: "assignedProfiles",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objCoordinatorCell,
-    metadata: {
-      apiName: "coordinatorCell",
-      displayName: "coordinatorCell",
-      pluralDisplayName: "coordinatorCell",
+      apiName: "invokingMode",
+      displayName: "invokingMode",
+      pluralDisplayName: "invokingMode",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionIngestTaxonomyRun = defineCreateObjectAction({
-  objectType: objTaxonomyIngestRun,
-  apiName: "ingest-taxonomy-run",
-  displayName: "Ingest Taxonomy Run",
-  description: "Initiates a new taxonomy ingest run against the ISIC Rev.4 hierarchy data source.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    runId: reqStr(),
-    status: reqStr(),
-    nodesIngested: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "isicIndustryCoordinatorToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "isicIndustryCoordinatorGovernedRecords",
+      displayName: "isicIndustryCoordinatorGovernedRecords",
+      pluralDisplayName: "isicIndustryCoordinatorGovernedRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objIndustryClassificationNode,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionActivateHermesProfile = defineCreateObjectAction({
-  objectType: objHermesProfile,
-  apiName: "activate-hermes-profile",
-  displayName: "Activate Hermes Profile",
-  description: "Marks a Hermes profile as active, enabling its cron jobs and evidence scripts.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    profileId: reqStr(),
-    soulDirective: reqStr(),
-    configPath: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToCanonicalParent = defineLink({
+  apiName: "isicIndustryCoordinatorToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "isicIndustryCoordinatorDomainItems",
+      displayName: "isicIndustryCoordinatorDomainItems",
+      pluralDisplayName: "isicIndustryCoordinatorDomainItems",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objIndustryClassificationNode,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionTransitionCoordinatorMode = defineCreateObjectAction({
-  objectType: objCoordinatorCell,
-  apiName: "transition-coordinator-mode",
-  displayName: "Transition Coordinator Mode",
-  description: "Changes the active routing mode of the coordinator cell (e.g. from noop to lookup).",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    cellPath: reqStr(),
-    activeMode: reqStr(),
-    supportedModes: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterClassificationNode = defineCreateObjectAction({
+export const actionIngestIsicNode = defineCreateObjectAction({
   objectType: objIndustryClassificationNode,
-  apiName: "register-classification-node",
-  displayName: "Register Classification Node",
-  description: "Adds a new ISIC classification node to the taxonomy hierarchy.",
+  apiName: "ingest-isic-node",
+  displayName: "Ingest ISIC Node",
+  description: "Creates or updates a classification node in the ISIC Rev.4 hierarchy from an upstream taxonomy source.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -395,17 +417,74 @@ export const actionRegisterClassificationNode = defineCreateObjectAction({
   },
 });
 
-export const actionRecordMutationEvent = defineCreateObjectAction({
-  objectType: objMutationRecord,
-  apiName: "record-mutation-event",
-  displayName: "Record Mutation Event",
-  description: "Logs a mutation against a classification node for audit and replay purposes.",
+export const actionValidateEvidenceArtifact = defineCreateObjectAction({
+  objectType: objEvidenceArtifact,
+  apiName: "validate-evidence-artifact",
+  displayName: "Validate Evidence Artifact",
+  description: "Runs the validation digest check on an evidence artifact and sets isVerified accordingly.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    mutationType: reqStr(),
-    targetCode: reqStr(),
-    appliedBy: reqStr(),
+    isicCodeTarget: reqStr(),
+    scriptLanguage: reqStr(),
+    scriptPath: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionEnableHermesProfile = defineCreateObjectAction({
+  objectType: objHermesProfile,
+  apiName: "enable-hermes-profile",
+  displayName: "Enable Hermes Profile",
+  description: "Sets a Hermes profile to enabled state, activating its cron schedule.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    profileId: reqStr(),
+    soulDirective: reqStr(),
+    configPath: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRouteCoordinatorMode = defineCreateObjectAction({
+  objectType: objCoordinatorMode,
+  apiName: "route-coordinator-mode",
+  displayName: "Route Coordinator Mode",
+  description: "Marks a coordinator mode as routed (isRouted=true) so the coordinator cell dispatches to it instead of noop.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    modeName: reqStr(),
+    modeIndex: reqInt(),
+    isRouted: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCompleteTaxonomyIngestRun = defineCreateObjectAction({
+  objectType: objTaxonomyIngestRun,
+  apiName: "complete-taxonomy-ingest-run",
+  displayName: "Complete Taxonomy Ingest Run",
+  description: "Finalizes an ingest run by setting runCompletedAt and isComplete=true.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    runStartedAt: reqTs(),
+    runCompletedAt: reqTs(),
+    nodesIngested: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

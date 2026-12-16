@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EvidenceScript } from './EvidenceScript.js';
-import type { CoordinatorCell } from './CoordinatorCell.js';
+import type { EvidenceArtifact } from './EvidenceArtifact.js';
+import type { CoordinatorMode } from './CoordinatorMode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +18,7 @@ import type {
 
 export namespace HermesProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'configPath'
     | 'createdAt'
     | 'cronJobsPath'
@@ -25,19 +26,27 @@ export namespace HermesProfile {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastSyncedAt'
+    | 'isEnabled'
+    | 'lastRunAt'
+    | 'ontologyVerificationState'
     | 'profileId'
+    | 'repositoryAnchorId'
     | 'soulDirective'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedProfiles: CoordinatorCell.ObjectSet;
-    readonly ownedScripts: EvidenceScript.ObjectSet;
+    readonly invokingMode: $SingleLinkAccessor<CoordinatorMode>;
+    readonly producedArtifacts: EvidenceArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,21 +92,33 @@ export namespace HermesProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsEnabled'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isEnabled: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'LastRunAt'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ProfileId'
      */
     readonly profileId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface HermesProfile extends $ObjectTypeDefinition {
     strictProps: HermesProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HermesProfile';
-    description: 'A Hermes actor profile (isic-A through isic-R) responsible for evidence collection and scheduled jobs.';
+    description: 'A Hermes actor profile (A through R) that runs scheduled evidence-collection jobs for ISIC taxonomy coverage.';
     displayName: 'Hermes Profile';
     icon: {
       type: 'blueprint';
@@ -155,19 +176,25 @@ export interface HermesProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedProfiles: $ObjectMetadata.Link<CoordinatorCell, true>;
-      ownedScripts: $ObjectMetadata.Link<EvidenceScript, true>;
+      invokingMode: $ObjectMetadata.Link<CoordinatorMode, false>;
+      producedArtifacts: $ObjectMetadata.Link<EvidenceArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,21 +240,33 @@ export interface HermesProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsEnabled'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'LastRunAt'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ProfileId'
        */
       profileId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

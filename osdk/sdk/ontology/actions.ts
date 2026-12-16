@@ -1,5 +1,5 @@
-export { activateHermesProfile } from './actions/activateHermesProfile.js';
-export { ingestTaxonomyRun } from './actions/ingestTaxonomyRun.js';
-export { recordMutationEvent } from './actions/recordMutationEvent.js';
-export { registerClassificationNode } from './actions/registerClassificationNode.js';
-export { transitionCoordinatorMode } from './actions/transitionCoordinatorMode.js';
+export { completeTaxonomyIngestRun } from './actions/completeTaxonomyIngestRun.js';
+export { enableHermesProfile } from './actions/enableHermesProfile.js';
+export { ingestIsicNode } from './actions/ingestIsicNode.js';
+export { routeCoordinatorMode } from './actions/routeCoordinatorMode.js';
+export { validateEvidenceArtifact } from './actions/validateEvidenceArtifact.js';

@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { HermesProfile } from './HermesProfile.js';
+import type { IndustryClassificationNode } from './IndustryClassificationNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +16,36 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EvidenceScript {
+export namespace EvidenceArtifact {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isExecutable'
-    | 'language'
-    | 'lastModified'
-    | 'scriptName'
+    | 'isicCodeTarget'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'producedAt'
+    | 'repositoryAnchorId'
+    | 'scriptLanguage'
     | 'scriptPath'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly owningProfile: $SingleLinkAccessor<HermesProfile>;
+    readonly coveredNodes: IndustryClassificationNode.ObjectSet;
+    readonly producingProfile: $SingleLinkAccessor<HermesProfile>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,27 +79,39 @@ export namespace EvidenceScript {
     /**
      *   property status: active
      *
-     *   display name: 'IsExecutable'
+     *   display name: 'IsicCodeTarget'
      */
-    readonly isExecutable: $PropType['boolean'] | undefined;
+    readonly isicCodeTarget: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Language'
+     *   display name: 'IsVerified'
      */
-    readonly language: $PropType['string'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScriptName'
+     *   display name: 'ProducedAt'
      */
-    readonly scriptName: $PropType['string'] | undefined;
+    readonly producedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScriptLanguage'
+     */
+    readonly scriptLanguage: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +133,35 @@ export namespace EvidenceScript {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EvidenceScript, EvidenceScript.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<EvidenceArtifact, EvidenceArtifact.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EvidenceScript.Props = keyof EvidenceScript.Props,
-  > = $Osdk.Instance<EvidenceScript, OPTIONS, K>;
+    K extends keyof EvidenceArtifact.Props = keyof EvidenceArtifact.Props,
+  > = $Osdk.Instance<EvidenceArtifact, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EvidenceScript.Props = keyof EvidenceScript.Props,
+    K extends keyof EvidenceArtifact.Props = keyof EvidenceArtifact.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EvidenceScript extends $ObjectTypeDefinition {
+export interface EvidenceArtifact extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EvidenceScript';
+  apiName: 'EvidenceArtifact';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EvidenceScript.ObjectSet;
-    props: EvidenceScript.Props;
-    linksType: EvidenceScript.Links;
-    strictProps: EvidenceScript.StrictProps;
+    objectSet: EvidenceArtifact.ObjectSet;
+    props: EvidenceArtifact.Props;
+    linksType: EvidenceArtifact.Links;
+    strictProps: EvidenceArtifact.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'EvidenceScript';
-    description: 'A Hy or ClojureScript script within a Hermes profile that produces evidence artifacts for ISIC coverage.';
-    displayName: 'Evidence Script';
+    apiName: 'EvidenceArtifact';
+    description: "An evidence artifact produced by a Hermes profile's evidence script (isicX_evidence.cljk / .hy) for a given ISIC code.";
+    displayName: 'Evidence Artifact';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +169,25 @@ export interface EvidenceScript extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      owningProfile: $ObjectMetadata.Link<HermesProfile, false>;
+      coveredNodes: $ObjectMetadata.Link<IndustryClassificationNode, true>;
+      producingProfile: $ObjectMetadata.Link<HermesProfile, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,27 +221,39 @@ export interface EvidenceScript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsExecutable'
+       *   display name: 'IsicCodeTarget'
        */
-      isExecutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isicCodeTarget: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Language'
+       *   display name: 'IsVerified'
        */
-      language: $PropertyDef<'string', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScriptName'
+       *   display name: 'ProducedAt'
        */
-      scriptName: $PropertyDef<'string', 'nullable', 'single'>;
+      producedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScriptLanguage'
+       */
+      scriptLanguage: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,7 +273,7 @@ export interface EvidenceScript extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EvidenceScript';
+    rid: 'ri.EvidenceArtifact';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +281,13 @@ export interface EvidenceScript extends $ObjectTypeDefinition {
   };
 }
 
-export const EvidenceScript = {
+export const EvidenceArtifact = {
   type: 'object',
-  apiName: 'EvidenceScript',
+  apiName: 'EvidenceArtifact',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EvidenceScript',
+    rid: 'ri.EvidenceArtifact',
   },
-} satisfies EvidenceScript & { internalDoNotUseMetadata: { rid: string } } as EvidenceScript;
+} satisfies EvidenceArtifact & { internalDoNotUseMetadata: { rid: string } } as EvidenceArtifact;

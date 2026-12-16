@@ -1,9 +1,203 @@
 {
   "actionTypes": {
-    "activate-hermes-profile": {
-      "apiName": "activate-hermes-profile",
-      "description": "Marks a Hermes profile as active, enabling its cron jobs and evidence scripts.",
-      "displayName": "Activate Hermes Profile",
+    "complete-taxonomy-ingest-run": {
+      "apiName": "complete-taxonomy-ingest-run",
+      "description": "Finalizes an ingest run by setting runCompletedAt and isComplete=true.",
+      "displayName": "Complete Taxonomy Ingest Run",
+      "operations": [
+        {
+          "objectTypeApiName": "TaxonomyIngestRun",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isComplete": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsComplete",
+          "required": false,
+          "typeClasses": []
+        },
+        "nodesIngested": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "NodesIngested",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runCompletedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RunCompletedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "runStartedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RunStartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "sentinelCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SentinelCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.complete-taxonomy-ingest-run",
+      "status": "ACTIVE"
+    },
+    "enable-hermes-profile": {
+      "apiName": "enable-hermes-profile",
+      "description": "Sets a Hermes profile to enabled state, activating its cron schedule.",
+      "displayName": "Enable Hermes Profile",
       "operations": [
         {
           "objectTypeApiName": "HermesProfile",
@@ -11,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "configPath": {
           "dataType": {
             "type": "string"
@@ -118,21 +321,30 @@
             }
           }
         },
-        "isActive": {
+        "isEnabled": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsEnabled",
           "required": false,
           "typeClasses": []
         },
-        "lastSyncedAt": {
+        "lastRunAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSyncedAt",
+          "displayName": "LastRunAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -143,6 +355,15 @@
           "description": "",
           "displayName": "ProfileId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "soulDirective": {
@@ -173,356 +394,13 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.activate-hermes-profile",
+      "rid": "ri.action.enable-hermes-profile",
       "status": "ACTIVE"
     },
-    "ingest-taxonomy-run": {
-      "apiName": "ingest-taxonomy-run",
-      "description": "Initiates a new taxonomy ingest run against the ISIC Rev.4 hierarchy data source.",
-      "displayName": "Ingest Taxonomy Run",
-      "operations": [
-        {
-          "objectTypeApiName": "TaxonomyIngestRun",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "completedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CompletedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "coverageRatio": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CoverageRatio",
-          "required": false,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "nodesIngested": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "NodesIngested",
-          "required": true,
-          "typeClasses": []
-        },
-        "runId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RunId",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.ingest-taxonomy-run",
-      "status": "ACTIVE"
-    },
-    "record-mutation-event": {
-      "apiName": "record-mutation-event",
-      "description": "Logs a mutation against a classification node for audit and replay purposes.",
-      "displayName": "Record Mutation Event",
-      "operations": [
-        {
-          "objectTypeApiName": "MutationRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "appliedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AppliedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "appliedBy": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AppliedBy",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isReversible": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsReversible",
-          "required": false,
-          "typeClasses": []
-        },
-        "mutationType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MutationType",
-          "required": true,
-          "typeClasses": []
-        },
-        "targetCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.record-mutation-event",
-      "status": "ACTIVE"
-    },
-    "register-classification-node": {
-      "apiName": "register-classification-node",
-      "description": "Adds a new ISIC classification node to the taxonomy hierarchy.",
-      "displayName": "Register Classification Node",
+    "ingest-isic-node": {
+      "apiName": "ingest-isic-node",
+      "description": "Creates or updates a classification node in the ISIC Rev.4 hierarchy from an upstream taxonomy source.",
+      "displayName": "Ingest ISIC Node",
       "operations": [
         {
           "objectTypeApiName": "IndustryClassificationNode",
@@ -530,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -628,6 +515,15 @@
           "required": true,
           "typeClasses": []
         },
+        "ingestedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IngestedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "isActive": {
           "dataType": {
             "type": "boolean"
@@ -664,12 +560,21 @@
           "required": false,
           "typeClasses": []
         },
-        "lastUpdated": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -692,36 +597,27 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.register-classification-node",
+      "rid": "ri.action.ingest-isic-node",
       "status": "ACTIVE"
     },
-    "transition-coordinator-mode": {
-      "apiName": "transition-coordinator-mode",
-      "description": "Changes the active routing mode of the coordinator cell (e.g. from noop to lookup).",
-      "displayName": "Transition Coordinator Mode",
+    "route-coordinator-mode": {
+      "apiName": "route-coordinator-mode",
+      "description": "Marks a coordinator mode as routed (isRouted=true) so the coordinator cell dispatches to it instead of noop.",
+      "displayName": "Route Coordinator Mode",
       "operations": [
         {
-          "objectTypeApiName": "CoordinatorCell",
+          "objectTypeApiName": "CoordinatorMode",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "activeMode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ActiveMode",
-          "required": true,
-          "typeClasses": []
-        },
-        "cellPath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CellPath",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -813,30 +709,251 @@
             }
           }
         },
-        "isTaxonomyLoaded": {
+        "isRouted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsTaxonomyLoaded",
-          "required": false,
+          "displayName": "IsRouted",
+          "required": true,
           "typeClasses": []
         },
-        "lastModeTransition": {
+        "lastInvokedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModeTransition",
+          "displayName": "LastInvokedAt",
           "required": false,
           "typeClasses": []
         },
-        "supportedModes": {
+        "modeIndex": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ModeIndex",
+          "required": true,
+          "typeClasses": []
+        },
+        "modeName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SupportedModes",
+          "displayName": "ModeName",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.route-coordinator-mode",
+      "status": "ACTIVE"
+    },
+    "validate-evidence-artifact": {
+      "apiName": "validate-evidence-artifact",
+      "description": "Runs the validation digest check on an evidence artifact and sets isVerified accordingly.",
+      "displayName": "Validate Evidence Artifact",
+      "operations": [
+        {
+          "objectTypeApiName": "EvidenceArtifact",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "isicCodeTarget": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "IsicCodeTarget",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "producedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProducedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scriptLanguage": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScriptLanguage",
+          "required": true,
+          "typeClasses": []
+        },
+        "scriptPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ScriptPath",
           "required": true,
           "typeClasses": []
         },
@@ -859,123 +976,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.transition-coordinator-mode",
+      "rid": "ri.action.validate-evidence-artifact",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-isic under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "CoordinatorCell": {
+    "CoordinatorMode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,29 +1093,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "ingestRuns",
+          "apiName": "invokedProfiles",
           "cardinality": "MANY",
-          "displayName": "ingestRuns",
-          "linkTypeRid": "ri.CoordinatorCell.coordinator-taxonomy-run.TaxonomyIngestRun",
-          "objectTypeApiName": "TaxonomyIngestRun",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "coordinatorCell",
-          "cardinality": "ONE",
-          "displayName": "coordinatorCell",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HermesProfile.profile-coordinator-assignment.CoordinatorCell",
+          "displayName": "invokedProfiles",
+          "linkTypeRid": "ri.CoordinatorMode.coordinator-mode-invokes-profile.HermesProfile",
           "objectTypeApiName": "HermesProfile",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "CoordinatorCell",
+        "apiName": "CoordinatorMode",
         "datasources": [],
-        "description": "The central ISIC coordinator cell that routes incoming requests to appropriate modes (lookup, summarize, coverage, etc.).",
-        "displayName": "Coordinator Cell",
+        "description": "A routing mode of the ISIC coordinator cell (lookup, summarize, coverage, parent, children, materialize, ratio, noop).",
+        "displayName": "Coordinator Mode",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1015,24 +1115,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activeMode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ActiveMode",
-            "rid": "ri.CoordinatorCell.activeMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "cellPath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CellPath",
-            "rid": "ri.CoordinatorCell.cellPath",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoordinatorMode.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1044,7 +1132,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.CoordinatorCell.createdAt",
+            "rid": "ri.CoordinatorMode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1056,7 +1144,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.CoordinatorCell.egressPermitted",
+            "rid": "ri.CoordinatorMode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1068,7 +1156,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.CoordinatorCell.entityId",
+            "rid": "ri.CoordinatorMode.entityId",
             "status": {
               "type": "active"
             },
@@ -1080,7 +1168,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.CoordinatorCell.executionMode",
+            "rid": "ri.CoordinatorMode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1092,43 +1180,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.CoordinatorCell.governanceStatus",
+            "rid": "ri.CoordinatorMode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTaxonomyLoaded": {
+          "isRouted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsTaxonomyLoaded",
-            "rid": "ri.CoordinatorCell.isTaxonomyLoaded",
+            "displayName": "IsRouted",
+            "rid": "ri.CoordinatorMode.isRouted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModeTransition": {
+          "lastInvokedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModeTransition",
-            "rid": "ri.CoordinatorCell.lastModeTransition",
+            "displayName": "LastInvokedAt",
+            "rid": "ri.CoordinatorMode.lastInvokedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "supportedModes": {
+          "modeIndex": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ModeIndex",
+            "rid": "ri.CoordinatorMode.modeIndex",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "modeName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SupportedModes",
-            "rid": "ri.CoordinatorCell.supportedModes",
+            "displayName": "ModeName",
+            "rid": "ri.CoordinatorMode.modeName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoordinatorMode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoordinatorMode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1140,7 +1264,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.CoordinatorCell.updatedAt",
+            "rid": "ri.CoordinatorMode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1152,7 +1276,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.CoordinatorCell.validationDigest",
+            "rid": "ri.CoordinatorMode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1160,16 +1284,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.CoordinatorCell",
+        "rid": "ri.CoordinatorMode",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "EvidenceScript": {
+    "EvidenceArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1178,21 +1302,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "owningProfile",
+          "apiName": "producingProfile",
           "cardinality": "ONE",
-          "displayName": "owningProfile",
+          "displayName": "producingProfile",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.HermesProfile.profile-evidence-script.EvidenceScript",
+          "linkTypeRid": "ri.HermesProfile.profile-produces-evidence.EvidenceArtifact",
           "objectTypeApiName": "HermesProfile",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveredNodes",
+          "cardinality": "MANY",
+          "displayName": "coveredNodes",
+          "linkTypeRid": "ri.EvidenceArtifact.evidence-covers-node.IndustryClassificationNode",
+          "objectTypeApiName": "IndustryClassificationNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "EvidenceScript",
+        "apiName": "EvidenceArtifact",
         "datasources": [],
-        "description": "A Hy or ClojureScript script within a Hermes profile that produces evidence artifacts for ISIC coverage.",
-        "displayName": "Evidence Script",
+        "description": "An evidence artifact produced by a Hermes profile's evidence script (isicX_evidence.cljk / .hy) for a given ISIC code.",
+        "displayName": "Evidence Artifact",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1201,12 +1333,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EvidenceArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.EvidenceScript.createdAt",
+            "rid": "ri.EvidenceArtifact.createdAt",
             "status": {
               "type": "active"
             },
@@ -1218,7 +1362,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.EvidenceScript.egressPermitted",
+            "rid": "ri.EvidenceArtifact.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1230,7 +1374,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.EvidenceScript.entityId",
+            "rid": "ri.EvidenceArtifact.entityId",
             "status": {
               "type": "active"
             },
@@ -1242,7 +1386,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.EvidenceScript.executionMode",
+            "rid": "ri.EvidenceArtifact.executionMode",
             "status": {
               "type": "active"
             },
@@ -1254,55 +1398,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.EvidenceScript.governanceStatus",
+            "rid": "ri.EvidenceArtifact.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isExecutable": {
+          "isVerified": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsExecutable",
-            "rid": "ri.EvidenceScript.isExecutable",
+            "displayName": "IsVerified",
+            "rid": "ri.EvidenceArtifact.isVerified",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "language": {
+          "isicCodeTarget": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Language",
-            "rid": "ri.EvidenceScript.language",
+            "displayName": "IsicCodeTarget",
+            "rid": "ri.EvidenceArtifact.isicCodeTarget",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EvidenceArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "producedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModified",
-            "rid": "ri.EvidenceScript.lastModified",
+            "displayName": "ProducedAt",
+            "rid": "ri.EvidenceArtifact.producedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scriptName": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScriptName",
-            "rid": "ri.EvidenceScript.scriptName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EvidenceArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scriptLanguage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ScriptLanguage",
+            "rid": "ri.EvidenceArtifact.scriptLanguage",
             "status": {
               "type": "active"
             },
@@ -1314,7 +1482,7 @@
               "type": "string"
             },
             "displayName": "ScriptPath",
-            "rid": "ri.EvidenceScript.scriptPath",
+            "rid": "ri.EvidenceArtifact.scriptPath",
             "status": {
               "type": "active"
             },
@@ -1326,7 +1494,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.EvidenceScript.updatedAt",
+            "rid": "ri.EvidenceArtifact.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1338,7 +1506,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.EvidenceScript.validationDigest",
+            "rid": "ri.EvidenceArtifact.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1346,7 +1514,7 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.EvidenceScript",
+        "rid": "ri.EvidenceArtifact",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
@@ -1355,7 +1523,7 @@
     "HermesProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1364,19 +1532,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "ownedScripts",
+          "apiName": "producedArtifacts",
           "cardinality": "MANY",
-          "displayName": "ownedScripts",
-          "linkTypeRid": "ri.HermesProfile.profile-evidence-script.EvidenceScript",
-          "objectTypeApiName": "EvidenceScript",
+          "displayName": "producedArtifacts",
+          "linkTypeRid": "ri.HermesProfile.profile-produces-evidence.EvidenceArtifact",
+          "objectTypeApiName": "EvidenceArtifact",
           "status": "ACTIVE"
         },
         {
-          "apiName": "assignedProfiles",
-          "cardinality": "MANY",
-          "displayName": "assignedProfiles",
-          "linkTypeRid": "ri.HermesProfile.profile-coordinator-assignment.CoordinatorCell",
-          "objectTypeApiName": "CoordinatorCell",
+          "apiName": "invokingMode",
+          "cardinality": "ONE",
+          "displayName": "invokingMode",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CoordinatorMode.coordinator-mode-invokes-profile.HermesProfile",
+          "objectTypeApiName": "CoordinatorMode",
           "status": "ACTIVE"
         }
       ],
@@ -1384,7 +1553,7 @@
         "aliases": [],
         "apiName": "HermesProfile",
         "datasources": [],
-        "description": "A Hermes actor profile (isic-A through isic-R) responsible for evidence collection and scheduled jobs.",
+        "description": "A Hermes actor profile (A through R) that runs scheduled evidence-collection jobs for ISIC taxonomy coverage.",
         "displayName": "Hermes Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1394,6 +1563,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HermesProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "configPath": {
             "dataType": {
               "type": "string"
@@ -1478,24 +1659,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isEnabled": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.HermesProfile.isActive",
+            "displayName": "IsEnabled",
+            "rid": "ri.HermesProfile.isEnabled",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSyncedAt": {
+          "lastRunAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastSyncedAt",
-            "rid": "ri.HermesProfile.lastSyncedAt",
+            "displayName": "LastRunAt",
+            "rid": "ri.HermesProfile.lastRunAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HermesProfile.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1508,6 +1701,18 @@
             },
             "displayName": "ProfileId",
             "rid": "ri.HermesProfile.profileId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HermesProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1560,7 +1765,7 @@
     "IndustryClassificationNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1569,11 +1774,39 @@
       },
       "linkTypes": [
         {
-          "apiName": "mutationHistory",
-          "cardinality": "MANY",
-          "displayName": "mutationHistory",
-          "linkTypeRid": "ri.IndustryClassificationNode.taxonomy-node-mutation.MutationRecord",
-          "objectTypeApiName": "MutationRecord",
+          "apiName": "coveringEvidence",
+          "cardinality": "ONE",
+          "displayName": "coveringEvidence",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.EvidenceArtifact.evidence-covers-node.IndustryClassificationNode",
+          "objectTypeApiName": "EvidenceArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "ingestingRuns",
+          "cardinality": "ONE",
+          "displayName": "ingestingRuns",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TaxonomyIngestRun.ingest-run-ingested-nodes.IndustryClassificationNode",
+          "objectTypeApiName": "TaxonomyIngestRun",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic-industry-coordinator-to-repository-anchor.IndustryClassificationNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.isic-industry-coordinator-to-canonical-parent.IndustryClassificationNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1591,6 +1824,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IndustryClassificationNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1663,6 +1908,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ingestedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IngestedAt",
+            "rid": "ri.IndustryClassificationNode.ingestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isActive": {
             "dataType": {
               "type": "boolean"
@@ -1711,12 +1968,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.IndustryClassificationNode.lastUpdated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IndustryClassificationNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IndustryClassificationNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1754,196 +2023,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "MutationRecord": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "mutatedNode",
-          "cardinality": "ONE",
-          "displayName": "mutatedNode",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IndustryClassificationNode.taxonomy-node-mutation.MutationRecord",
-          "objectTypeApiName": "IndustryClassificationNode",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "MutationRecord",
-        "datasources": [],
-        "description": "A recorded mutation event from tools/mutations.edn used for audit and replay.",
-        "displayName": "Mutation Record",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "appliedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AppliedAt",
-            "rid": "ri.MutationRecord.appliedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "appliedBy": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AppliedBy",
-            "rid": "ri.MutationRecord.appliedBy",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.MutationRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.MutationRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.MutationRecord.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.MutationRecord.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.MutationRecord.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isReversible": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsReversible",
-            "rid": "ri.MutationRecord.isReversible",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "mutationType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MutationType",
-            "rid": "ri.MutationRecord.mutationType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetCode",
-            "rid": "ri.MutationRecord.targetCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.MutationRecord.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.MutationRecord.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.MutationRecord",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
     "TaxonomyIngestRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1952,12 +2035,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "coordinatingCell",
-          "cardinality": "ONE",
-          "displayName": "coordinatingCell",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CoordinatorCell.coordinator-taxonomy-run.TaxonomyIngestRun",
-          "objectTypeApiName": "CoordinatorCell",
+          "apiName": "ingestedNodes",
+          "cardinality": "MANY",
+          "displayName": "ingestedNodes",
+          "linkTypeRid": "ri.TaxonomyIngestRun.ingest-run-ingested-nodes.IndustryClassificationNode",
+          "objectTypeApiName": "IndustryClassificationNode",
           "status": "ACTIVE"
         }
       ],
@@ -1965,7 +2047,7 @@
         "aliases": [],
         "apiName": "TaxonomyIngestRun",
         "datasources": [],
-        "description": "A single execution of the ISIC taxonomy ingest pipeline, tracking status and coverage.",
+        "description": "A single execution of the ISIC taxonomy ingest pipeline, tracking coverage and sentinel resolution.",
         "displayName": "Taxonomy Ingest Run",
         "icon": {
           "color": "#2D72D2",
@@ -1975,24 +2057,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "completedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompletedAt",
-            "rid": "ri.TaxonomyIngestRun.completedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "coverageRatio": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "CoverageRatio",
-            "rid": "ri.TaxonomyIngestRun.coverageRatio",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TaxonomyIngestRun.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2059,6 +2129,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isComplete": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsComplete",
+            "rid": "ri.TaxonomyIngestRun.isComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "nodesIngested": {
             "dataType": {
               "type": "integer"
@@ -2071,36 +2153,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RunId",
-            "rid": "ri.TaxonomyIngestRun.runId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TaxonomyIngestRun.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TaxonomyIngestRun.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runCompletedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.TaxonomyIngestRun.startedAt",
+            "displayName": "RunCompletedAt",
+            "rid": "ri.TaxonomyIngestRun.runCompletedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "runStartedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Status",
-            "rid": "ri.TaxonomyIngestRun.status",
+            "displayName": "RunStartedAt",
+            "rid": "ri.TaxonomyIngestRun.runStartedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sentinelCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SentinelCount",
+            "rid": "ri.TaxonomyIngestRun.sentinelCount",
             "status": {
               "type": "active"
             },
@@ -2137,54 +2243,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isicIndustryCoordinatorGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "isicIndustryCoordinatorGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.isic-industry-coordinator-to-repository-anchor.IndustryClassificationNode",
+          "objectTypeApiName": "IndustryClassificationNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "isicIndustryCoordinatorDomainItems",
+          "cardinality": "MANY",
+          "displayName": "isicIndustryCoordinatorDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.isic-industry-coordinator-to-canonical-parent.IndustryClassificationNode",
+          "objectTypeApiName": "IndustryClassificationNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiIsic",
-    "description": "Ontology for the UN ISIC Rev.4 industry classification mirror, modelling the four-level taxonomy hierarchy, Hermes evidence-collection profiles, and coordinator routing state.",
+    "description": "Ontology for the UN ISIC Rev.4 industry classification mirror, modelling the four-level taxonomy hierarchy, Hermes evidence-collection profiles, and the coordinator cell's lookup/summarize routing mod",
     "displayName": "ISIC Industry Coordinator",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-isic-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
